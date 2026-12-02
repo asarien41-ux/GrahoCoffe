@@ -5,13 +5,13 @@ import com.example.grahocoffe.model.KategoriResponse
 import com.example.grahocoffe.model.LoginModel
 import com.example.grahocoffe.model.PesananResponse
 import com.example.grahocoffe.model.ProdukModel
-import com.example.grahocoffe.model.gambarUntukProduk
 import com.example.grahocoffe.view.formatRupiah
 import com.example.grahocoffe.view.isAdminRole
 import com.example.grahocoffe.viewmodel.ViewModelKategori
 import com.example.grahocoffe.viewmodel.ViewModelLogin
 import com.example.grahocoffe.viewmodel.ViewModelPemesanan
 import com.example.grahocoffe.viewmodel.ViewModelProduk
+import com.example.grahocoffe.viewmodel.gambarUntukProduk
 import com.google.gson.Gson
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

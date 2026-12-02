@@ -9,6 +9,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
@@ -20,7 +21,6 @@ import java.util.Locale
 
 private val indonesiaLocale: Locale = Locale.forLanguageTag("id-ID")
 private val creamBackdrop = Color(0xFFFAF6EE)
-private val logoBackdrop = Color(0xFFF5ECE0)
 
 fun formatRupiah(nominal: Int): String {
     val formatter = NumberFormat.getNumberInstance(indonesiaLocale)
@@ -39,20 +39,14 @@ fun isAdminRole(role: String): Boolean =
 
 @Composable
 fun GrahoLogo(size: Dp = 96.dp) {
-    Surface(
-        shape = CircleShape,
-        color = logoBackdrop,
-        modifier = Modifier.size(size)
-    ) {
-        Image(
-            painter = painterResource(id = R.drawable.logo_graho),
-            contentDescription = "GRAHO COFFE",
-            contentScale = ContentScale.Fit,
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(size * 0.22f)
-        )
-    }
+    Image(
+        painter = painterResource(id = R.drawable.logo_graho),
+        contentDescription = "GRAHO COFFEE",
+        contentScale = ContentScale.Crop,
+        modifier = Modifier
+            .size(size)
+            .clip(CircleShape)
+    )
 }
 
 @Composable
@@ -66,13 +60,25 @@ fun GambarProduk(
         color = creamBackdrop,
         modifier = Modifier.size(size)
     ) {
-        Image(
-            painter = painterResource(id = resId),
-            contentDescription = contentDescription,
-            contentScale = ContentScale.Fit,
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(if (resId == R.drawable.logo_graho) 10.dp else 2.dp)
-        )
+        if (resId == R.drawable.logo_graho) {
+            Image(
+                painter = painterResource(id = resId),
+                contentDescription = contentDescription,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(4.dp)
+                    .clip(CircleShape)
+            )
+        } else {
+            Image(
+                painter = painterResource(id = resId),
+                contentDescription = contentDescription,
+                contentScale = ContentScale.Fit,
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(2.dp)
+            )
+        }
     }
 }

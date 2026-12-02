@@ -9,8 +9,18 @@ import com.example.grahocoffe.R
 import com.example.grahocoffe.data.RetrofitClient
 import com.example.grahocoffe.model.Kopi
 import com.example.grahocoffe.model.PesananModel
-import com.example.grahocoffe.model.gambarUntukProduk
 import kotlinx.coroutines.launch
+
+fun gambarUntukProduk(nama: String?): Int {
+    val lower = nama.orEmpty().lowercase()
+    return when {
+        "americano" in lower -> R.drawable.americano
+        "matcha" in lower -> R.drawable.matcha_latte
+        "palm" in lower || "aren" in lower -> R.drawable.palm_sugar_latte
+        "latte" in lower || "coffee" in lower || "coffe" in lower -> R.drawable.coffe_latte
+        else -> R.drawable.logo_graho
+    }
+}
 
 class ViewModelPemesanan : ViewModel() {
     private val defaultDaftarKopi = listOf(

@@ -35,10 +35,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
+import androidx.navigation.compose.rememberNavController
 import com.example.grahocoffe.model.Menu
+import com.example.grahocoffe.ui.theme.GrahoCoffeTheme
 
 @Composable
 fun ComMenu(
@@ -147,5 +150,17 @@ fun ComMenu(
                 color = MaterialTheme.colorScheme.primary
             )
         }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun HalamanMenuPreview() {
+    GrahoCoffeTheme {
+        ComMenu(
+            username = "admin1",
+            role = "admin",
+            navController = rememberNavController()
+        )
     }
 }

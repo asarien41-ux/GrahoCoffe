@@ -26,8 +26,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.grahocoffe.ui.theme.GrahoCoffeTheme
 import com.example.grahocoffe.viewmodel.ViewModelLogin
 
 @Composable
@@ -48,7 +51,7 @@ fun ComFormRegister(
     ) {
         GrahoLogo(size = 84.dp)
         Spacer(modifier = Modifier.height(12.dp))
-        Text(text = "GRAHO COFFE", fontSize = 20.sp, fontWeight = FontWeight.Bold)
+        Text(text = "GRAHO COFFEE", fontSize = 20.sp, fontWeight = FontWeight.Bold)
         Text(text = "Register Akun", fontSize = 28.sp, modifier = Modifier.padding(bottom = 24.dp))
 
         OutlinedTextField(
@@ -124,5 +127,17 @@ fun ComFormRegister(
                 textAlign = TextAlign.Center
             )
         }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun FormRegisterPreview() {
+    GrahoCoffeTheme {
+        ComFormRegister(
+            viewModel = viewModel(),
+            onRegisterSuccess = {},
+            onBackToLogin = {}
+        )
     }
 }
