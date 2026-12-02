@@ -32,6 +32,11 @@ fun ComBeranda(
     navController: NavController
 ) {
     val sapaan = displayName.ifBlank { username }
+    val deskripsiBeranda = if (isAdminRole(role)) {
+        "Anda masuk sebagai Admin Graho Coffee. Tekan tombol NEXT untuk mengelola kategori, produk, dan pesanan."
+    } else {
+        "Nikmati menu kopi pilihan Graho Coffee. Tekan tombol NEXT untuk memesan kopi atau melihat riwayat pesanan."
+    }
 
     Column(
         modifier = Modifier
@@ -51,7 +56,7 @@ fun ComBeranda(
         )
         Spacer(modifier = Modifier.height(8.dp))
         Text(
-            text = "Halaman ini merupakan halaman awal. Klik Button Next untuk melanjutkan ke halaman berikutnya",
+            text = deskripsiBeranda,
             fontSize = 14.sp,
             textAlign = TextAlign.Center
         )
